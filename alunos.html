@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNIEDU — Gestão de Alunos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<main class="page-wrap">
+  <div class="breadcrumb"><a href="index.html">Início</a> <span>›</span> <a href="dashboard.html">Dashboard</a> <span>›</span> Alunos</div>
+
+  <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;">
+    <div>
+      <h2>🎓 Gestão de Alunos</h2>
+      <div class="divider"></div>
+      <p>Cadastro e acompanhamento acadêmico dos estudantes</p>
+    </div>
+    <button class="btn btn-blue" onclick="openModal('modalCadastro')">+ Cadastrar Aluno</button>
+  </div>
+
+  <!-- FILTRO -->
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="card-body" style="padding:1rem 1.5rem;">
+      <div class="form-row" style="align-items:flex-end;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">Buscar aluno</label>
+          <input type="text" id="busca" class="form-control" placeholder="Nome ou matrícula…" oninput="filtrarTabela()">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">Curso</label>
+          <select id="filtroCurso" class="form-control" onchange="filtrarTabela()">
+            <option value="">Todos os cursos</option>
+            <option>Administração</option>
+            <option>Direito</option>
+            <option>Enfermagem</option>
+            <option>Engenharia Civil</option>
+            <option>Medicina</option>
+            <option>Pedagogia</option>
+            <option>Psicologia</option>
+            <option>Sistemas de Informação</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">Status</label>
+          <select id="filtroStatus" class="form-control" onchange="filtrarTabela()">
+            <option value="">Todos</option>
+            <option>Ativo</option>
+            <option>Inativo</option>
+            <option>Bolsista</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABELA -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-blue">🎓</div>
+      <h3>Lista de Alunos</h3>
+      <span id="contador" style="margin-left:auto;font-size:.8rem;color:var(--gray-500);"></span>
+    </div>
+    <div class="card-body" style="padding:0;">
+      <div class="table-wrap">
+        <table id="tabelaAlunos">
+          <thead>
+            <tr>
+              <th>Matrícula</th>
+              <th>Nome</th>
+              <th>Curso</th>
+              <th>Semestre</th>
+              <th>E-mail</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-alunos">
+            <tr id="tr-empty">
+              <td colspan="7" style="text-align:center;color:var(--gray-500);padding:2rem;">
+                Nenhum aluno cadastrado. <a href="#" onclick="openModal('modalCadastro')" style="color:var(--blue);">Cadastrar agora →</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- FREQUÊNCIA -->
+  <div class="card" style="margin-top:1.5rem;">
+    <div class="card-header">
+      <div class="card-icon icon-bordeaux">📅</div>
+      <h3>Registrar Frequência</h3>
+    </div>
+    <div class="card-body">
+      <form data-save="frequencias" data-msg="Frequência registrada com sucesso!" data-table="frequencias">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Matrícula do Aluno <span class="required">*</span></label>
+            <input name="matricula" class="form-control" placeholder="Ex: 202515089" required>
+            <div class="form-error">Campo obrigatório.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Data <span class="required">*</span></label>
+            <input name="data" type="date" class="form-control" required>
+            <div class="form-error">Campo obrigatório.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Disciplina <span class="required">*</span></label>
+            <input name="disciplina" class="form-control" placeholder="Ex: Gestão de Projetos" required>
+            <div class="form-error">Campo obrigatório.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Presença <span class="required">*</span></label>
+            <select name="presenca" class="form-control" required>
+              <option value="">Selecione…</option>
+              <option>Presente</option>
+              <option>Falta</option>
+              <option>Falta Justificada</option>
+            </select>
+            <div class="form-error">Campo obrigatório.</div>
+          </div>
+        </div>
+        <div class="alert alert-success">✅ Frequência registrada com sucesso!</div>
+        <button type="submit" class="btn btn-bordeaux">Registrar Frequência</button>
+      </form>
+    </div>
+  </div>
+
+</main>
+
+<!-- MODAL CADASTRO -->
+<div class="modal-overlay" id="modalCadastro">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🎓 Cadastrar Novo Aluno</h3>
+      <button class="modal-close">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="formAluno" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Nome Completo <span class="required">*</span></label>
+            <input name="nome" class="form-control" placeholder="Ex: Ana Carolina Silva" required>
+            <div class="form-error">Campo obrigatório.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Matrícula <span class="required">*</span></label>
+            <input name="matricula" class="form-control" placeholder="Ex: 202515089" required>
+            <div class="form-error">Campo obrigatório.</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">CPF <span class="required">*</span></label>
+            <input name="cpf" class="form-control" placeholder="000.000.000-00" required>
+            <div class="form-error">Campo obrigatório.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Data de Nascimento</label>
+            <input name="nascimento" type="date" class="form-control">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Curso <span class="required">*</span></label>
+            <select name="curso" class="form-control" required>
+              <option value="">Selecione…</option>
+              <option>Administração</option>
+              <option>Direito</option>
+              <option>Enfermagem</option>
+              <option>Engenharia Civil</option>
+              <option>Medicina</option>
+              <option>Pedagogia</option>
+              <option>Psicologia</option>
+              <option>Sistemas de Informação</option>
+            </select>
+            <div class="form-error">Campo obrigatório.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Semestre</label>
+            <select name="semestre" class="form-control">
+              <option value="">Selecione…</option>
+              <option>1º</option><option>2º</option><option>3º</option>
+              <option>4º</option><option>5º</option><option>6º</option>
+              <option>7º</option><option>8º</option><option>9º</option><option>10º</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">E-mail <span class="required">*</span></label>
+          <input name="email" type="email" class="form-control" placeholder="aluno@univassouras.edu.br" required>
+          <div class="form-error">E-mail inválido.</div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Telefone</label>
+            <input name="telefone" class="form-control" placeholder="(21) 99999-9999">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select name="status" class="form-control">
+              <option>Ativo</option>
+              <option>Inativo</option>
+              <option>Bolsista</option>
+            </select>
+          </div>
+        </div>
+        <div class="alert alert-success" id="aluno-ok">✅ Aluno cadastrado com sucesso!</div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline-white modal-close" style="color:var(--gray-700);border-color:var(--gray-300);">Cancelar</button>
+      <button class="btn btn-blue" onclick="salvarAluno()">💾 Salvar Aluno</button>
+    </div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="js/layout.js"></script>
+<script src="js/main.js"></script>
+<script>
+  function renderTabela() {
+    const tbody  = document.getElementById('tbody-alunos');
+    const alunos = DB.get('alunos');
+    const busca  = document.getElementById('busca').value.toLowerCase();
+    const curso  = document.getElementById('filtroCurso').value;
+    const status = document.getElementById('filtroStatus').value;
+
+    let filtrados = alunos.filter(a => {
+      const matchBusca  = !busca  || a.nome.toLowerCase().includes(busca) || a.matricula.includes(busca);
+      const matchCurso  = !curso  || a.curso === curso;
+      const matchStatus = !status || a.status === status;
+      return matchBusca && matchCurso && matchStatus;
+    });
+
+    document.getElementById('contador').textContent = `${filtrados.length} aluno(s)`;
+
+    if (!filtrados.length) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--gray-500);padding:2rem;">Nenhum resultado encontrado.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtrados.map(a => `
+      <tr>
+        <td><strong>${a.matricula}</strong></td>
+        <td>${a.nome}</td>
+        <td>${a.curso}</td>
+        <td>${a.semestre || '—'}</td>
+        <td>${a.email}</td>
+        <td><span class="badge ${a.status==='Ativo'?'badge-green':a.status==='Bolsista'?'badge-blue':'badge-gray'}">${a.status}</span></td>
+        <td>
+          <button class="btn btn-sm" style="background:var(--off-white);color:var(--bordeaux);border-color:var(--gray-300);"
+            data-delete="alunos" data-id="${a.id}" onclick="removerAluno(${a.id})">🗑️</button>
+        </td>
+      </tr>`).join('');
+  }
+
+  function filtrarTabela() { renderTabela(); }
+
+  function removerAluno(id) {
+    const arr = DB.get('alunos').filter(a => a.id !== id);
+    DB.set('alunos', arr);
+    renderTabela();
+    showToast('Aluno removido.', 'info');
+  }
+
+  function salvarAluno() {
+    const form = document.getElementById('formAluno');
+    if (!validateForm(form)) { showToast('Preencha todos os campos obrigatórios.','error'); return; }
+    const data = {};
+    new FormData(form).forEach((v,k) => data[k] = v);
+    DB.push('alunos', data);
+    document.getElementById('aluno-ok').classList.add('show');
+    showToast('Aluno cadastrado!', 'success');
+    setTimeout(() => { closeModal('modalCadastro'); form.reset(); document.getElementById('aluno-ok').classList.remove('show'); renderTabela(); }, 1200);
+  }
+
+  document.addEventListener('DOMContentLoaded', renderTabela);
+</script>
+</body>
+</html>

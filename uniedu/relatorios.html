@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNIEDU — Relatórios</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<main class="page-wrap">
+  <div class="breadcrumb"><a href="index.html">Início</a> <span>›</span> <a href="dashboard.html">Dashboard</a> <span>›</span> Relatórios</div>
+
+  <div class="page-header">
+    <h2>📋 Envio de Relatórios Acadêmicos</h2>
+    <div class="divider"></div>
+    <p>Envie e gerencie relatórios para a Secretaria de Educação e Prefeitura de Maricá</p>
+  </div>
+
+  <!-- FORMULÁRIO PRINCIPAL -->
+  <div class="grid-2" style="align-items:start;margin-bottom:2rem;">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-bordeaux">📤</div>
+        <h3>Novo Relatório</h3>
+      </div>
+      <div class="card-body">
+        <form id="formRelatorio" data-save="relatorios" data-msg="Relatório enviado com sucesso!" data-reset="false" novalidate>
+          <div class="form-group">
+            <label class="form-label">Tipo de Relatório <span class="required">*</span></label>
+            <select name="tipo" class="form-control" required>
+              <option value="">Selecione…</option>
+              <option>Relatório de Frequência</option>
+              <option>Relatório de Desempenho Acadêmico</option>
+              <option>Relatório de Bolsistas</option>
+              <option>Relatório Financeiro</option>
+              <option>Relatório do Passaporte Universitário</option>
+              <option>Relatório de Matrícula</option>
+              <option>Outro</option>
+            </select>
+            <div class="form-error">Campo obrigatório.</div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Período — De <span class="required">*</span></label>
+              <input name="periodo_de" type="date" class="form-control" required>
+              <div class="form-error">Campo obrigatório.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Período — Até <span class="required">*</span></label>
+              <input name="periodo_ate" type="date" class="form-control" required>
+              <div class="form-error">Campo obrigatório.</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Curso / Turma</label>
+            <select name="curso" class="form-control">
+              <option value="">Todos</option>
+              <option>Administração</option>
+              <option>Direito</option>
+              <option>Enfermagem</option>
+              <option>Engenharia Civil</option>
+              <option>Medicina</option>
+              <option>Pedagogia</option>
+              <option>Psicologia</option>
+              <option>Sistemas de Informação</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Destinatário <span class="required">*</span></label>
+            <select name="destinatario" class="form-control" required>
+              <option value="">Selecione…</option>
+              <option>Secretaria Municipal de Educação</option>
+              <option>Prefeitura de Maricá</option>
+              <option>Coordenação Universitária</option>
+            </select>
+            <div class="form-error">Campo obrigatório.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Descrição / Observações</label>
+            <textarea name="descricao" class="form-control" placeholder="Descreva o conteúdo do relatório…"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Formato de Exportação</label>
+            <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.25rem;">
+              <label style="display:flex;align-items:center;gap:.4rem;font-size:.88rem;cursor:pointer;">
+                <input type="radio" name="formato" value="PDF" checked> 📄 PDF
+              </label>
+              <label style="display:flex;align-items:center;gap:.4rem;font-size:.88rem;cursor:pointer;">
+                <input type="radio" name="formato" value="Excel"> 📊 Excel
+              </label>
+              <label style="display:flex;align-items:center;gap:.4rem;font-size:.88rem;cursor:pointer;">
+                <input type="radio" name="formato" value="Ambos"> 📦 Ambos
+              </label>
+            </div>
+          </div>
+          <div class="alert alert-success">✅ Relatório enviado com sucesso!</div>
+          <button type="submit" class="btn btn-bordeaux btn-full">📤 Enviar Relatório</button>
+        </form>
+      </div>
+    </div>
+
+    <div>
+      <!-- STATS -->
+      <div class="stats-row" style="grid-template-columns:1fr 1fr;margin-bottom:1.2rem;">
+        <div class="stat-card bordeaux">
+          <div class="stat-num" id="tot-rel">0</div>
+          <div class="stat-label">Relatórios enviados</div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-num" id="tot-pend">0</div>
+          <div class="stat-label">Pendentes de validação</div>
+        </div>
+      </div>
+
+      <!-- TIPOS -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-gold">📊</div>
+          <h3>Tipos Disponíveis</h3>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:.6rem;">
+            <div style="display:flex;align-items:center;gap:.75rem;padding:.7rem;background:var(--off-white);border-radius:8px;">
+              <span>📅</span><div><div style="font-weight:600;font-size:.88rem;">Frequência</div><div style="font-size:.75rem;color:var(--gray-500);">Controle de faltas e presenças</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:.75rem;padding:.7rem;background:var(--off-white);border-radius:8px;">
+              <span>🎓</span><div><div style="font-weight:600;font-size:.88rem;">Desempenho Acadêmico</div><div style="font-size:.75rem;color:var(--gray-500);">Notas e rendimento por turma</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:.75rem;padding:.7rem;background:var(--off-white);border-radius:8px;">
+              <span>💳</span><div><div style="font-weight:600;font-size:.88rem;">Bolsistas</div><div style="font-size:.75rem;color:var(--gray-500);">Passaporte Universitário</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:.75rem;padding:.7rem;background:var(--off-white);border-radius:8px;">
+              <span>💰</span><div><div style="font-weight:600;font-size:.88rem;">Financeiro</div><div style="font-size:.75rem;color:var(--gray-500);">Orçamento e custos do projeto</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTÓRICO -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-blue">📂</div>
+      <h3>Histórico de Relatórios</h3>
+    </div>
+    <div class="card-body" style="padding:0;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data/Hora</th>
+              <th>Tipo</th>
+              <th>Período</th>
+              <th>Destinatário</th>
+              <th>Formato</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-relatorios">
+            <tr>
+              <td colspan="6" style="text-align:center;color:var(--gray-500);padding:2rem;">Nenhum relatório enviado ainda.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="js/layout.js"></script>
+<script src="js/main.js"></script>
+<script>
+  function renderRelatorios() {
+    const tbody = document.getElementById('tbody-relatorios');
+    const rels  = DB.get('relatorios');
+    document.getElementById('tot-rel').textContent  = rels.length;
+    document.getElementById('tot-pend').textContent = rels.filter(r => !r._validado).length;
+    if (!rels.length) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--gray-500);padding:2rem;">Nenhum relatório enviado ainda.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = rels.slice().reverse().map(r => `
+      <tr>
+        <td>${r.createdAt}</td>
+        <td>${r.tipo}</td>
+        <td>${r.periodo_de} → ${r.periodo_ate}</td>
+        <td>${r.destinatario}</td>
+        <td><span class="badge badge-blue">${r.formato||'PDF'}</span></td>
+        <td><button class="btn btn-sm" style="background:var(--off-white);color:var(--bordeaux);border-color:var(--gray-300);"
+              onclick="removerRel(${r.id})">🗑️</button></td>
+      </tr>`).join('');
+  }
+
+  function removerRel(id) {
+    DB.set('relatorios', DB.get('relatorios').filter(r => r.id !== id));
+    renderRelatorios();
+    showToast('Relatório removido.','info');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderRelatorios();
+    document.getElementById('formRelatorio').addEventListener('submit', () => {
+      setTimeout(() => { renderRelatorios(); }, 100);
+    });
+  });
+</script>
+</body>
+</html>

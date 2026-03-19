@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNIEDU — Passaporte Universitário</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<main class="page-wrap">
+  <div class="breadcrumb"><a href="index.html">Início</a> <span>›</span> <a href="dashboard.html">Dashboard</a> <span>›</span> Bolsas</div>
+
+  <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;">
+    <div>
+      <h2>💳 Passaporte Universitário</h2>
+      <div class="divider"></div>
+      <p>Gestão de bolsas e benefícios — Prefeitura de Maricá</p>
+    </div>
+    <button class="btn btn-bordeaux" onclick="openModal('modalBolsa')">+ Nova Bolsa</button>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row" style="margin-bottom:2rem;">
+    <div class="stat-card green">
+      <div class="stat-num" id="qtd-ativas">0</div>
+      <div class="stat-label">Bolsas Ativas</div>
+    </div>
+    <div class="stat-card bordeaux">
+      <div class="stat-num" id="qtd-suspensas">0</div>
+      <div class="stat-label">Suspensas</div>
+    </div>
+    <div class="stat-card gold">
+      <div class="stat-num" id="qtd-total">0</div>
+      <div class="stat-label">Total de Bolsistas</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="valor-total">R$0</div>
+      <div class="stat-label">Valor Total Semestral</div>
+    </div>
+  </div>
+
+  <!-- GRID: form + tabela -->
+  <div class="grid-2" style="align-items:start;margin-bottom:2rem;">
+
+    <!-- PAGAMENTO SEMESTRAL -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-gold">💰</div>
+        <h3>Gerar Pagamento Semestral</h3>
+      </div>
+      <div class="card-body">
+        <form data-save="pagamentos" data-msg="Pagamento gerado com sucesso!" novalidate>
+          <div class="form-group">
+            <label class="form-label">Semestre de Referência <span class="required">*</span></label>
+            <select name="semestre_ref" class="form-control" required>
+              <option value="">Selecione…</option>
+              <option>1º Semestre 2025</option>
+              <option>2º Semestre 2025</option>
+              <option>1º Semestre 2026</option>
+              <option>2º Semestre 2026</option>
+            </select>
+            <div class="form-error">Campo obrigatório.</div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Matrícula do Aluno <span class="required">*</span></label>
+              <input name="matricula" class="form-control" placeholder="Ex: 202515089" required>
+              <div class="form-error">Campo obrigatório.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Valor (R$) <span class="required">*</span></label>
+              <input name="valor" type="number" class="form-control" placeholder="Ex: 1200.00" required min="1">
+              <div class="form-error">Campo obrigatório.</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Banco</label>
+            <select name="banco" class="form-control">
+              <option>Banco do Brasil</option>
+              <option>Caixa Econômica Federal</option>
+              <option>Bradesco</option>
+              <option>Itaú</option>
+              <option>Nubank</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Agência</label>
+              <input name="agencia" class="form-control" placeholder="Ex: 0001">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Conta</label>
+              <input name="conta" class="form-control" placeholder="Ex: 123456-7">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Observações</label>
+            <textarea name="obs" class="form-control" rows="2" placeholder="Informações adicionais…"></textarea>
+          </div>
+          <div class="alert alert-success">✅ Pagamento gerado e registrado!</div>
+          <button type="submit" class="btn btn-full" style="background:var(--gold);color:white;border-color:var(--gold);">💰 Gerar Pagamento</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- VERIFICAR ELEGIBILIDADE -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-blue">🔍</div>
+        <h3>Verificar Elegibilidade</h3>
+      </div>
+      <div class="card-body">
+        <p style="font-size:.88rem;color:var(--gray-500);margin-bottom:1.2rem;">Verifique se um aluno atende aos critérios do Passaporte Universitário.</p>
+        <div class="form-group">
+          <label class="form-label">Matrícula</label>
+          <input type="text" id="busca-elegivel" class="form-control" placeholder="Ex: 202515089">
+        </div>
+        <button class="btn btn-blue btn-full" onclick="verificarElegibilidade()">🔍 Verificar</button>
+        <div id="resultado-elegibilidade" style="margin-top:1.2rem;display:none;"></div>
+
+        <hr style="margin:1.5rem 0;border-color:var(--gray-100);">
+
+        <h3 style="font-size:.95rem;margin-bottom:1rem;">Critérios do Passaporte</h3>
+        <div style="display:flex;flex-direction:column;gap:.6rem;">
+          <div style="display:flex;align-items:center;gap:.6rem;font-size:.85rem;">
+            <span style="color:#16a34a;">✅</span> Estar matriculado na Univassouras Campus Maricá
+          </div>
+          <div style="display:flex;align-items:center;gap:.6rem;font-size:.85rem;">
+            <span style="color:#16a34a;">✅</span> Frequência mínima de 75%
+          </div>
+          <div style="display:flex;align-items:center;gap:.6rem;font-size:.85rem;">
+            <span style="color:#16a34a;">✅</span> Renda familiar per capita até 1,5 salário mínimo
+          </div>
+          <div style="display:flex;align-items:center;gap:.6rem;font-size:.85rem;">
+            <span style="color:#16a34a;">✅</span> Residente no município de Maricá
+          </div>
+          <div style="display:flex;align-items:center;gap:.6rem;font-size:.85rem;">
+            <span style="color:#16a34a;">✅</span> Sem débitos com a Prefeitura
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABELA DE BOLSISTAS -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-bordeaux">💳</div>
+      <h3>Lista de Bolsistas</h3>
+    </div>
+    <div class="card-body" style="padding:0;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Matrícula</th>
+              <th>Nome</th>
+              <th>Curso</th>
+              <th>Tipo de Bolsa</th>
+              <th>Valor/Sem.</th>
+              <th>Status</th>
+              <th>Vigência</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-bolsas">
+            <tr>
+              <td colspan="8" style="text-align:center;color:var(--gray-500);padding:2rem;">
+                Nenhuma bolsa cadastrada. <a href="#" onclick="openModal('modalBolsa')" style="color:var(--blue);">Cadastrar →</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- MODAL NOVA BOLSA -->
+<div class="modal-overlay" id="modalBolsa">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>💳 Cadastrar Nova Bolsa</h3>
+      <button class="modal-close">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="formBolsa" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Nome do Aluno <span class="required">*</span></label>
+            <input name="nome" class="form-control" placeholder="Nome completo" required>
+            <div class="form-error">Campo obrigatório.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Matrícula <span class="required">*</span></label>
+            <input name="matricula" class="form-control" placeholder="Ex: 202515089" required>
+            <div class="form-error">Campo obrigatório.</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Curso <span class="required">*</span></label>
+            <select name="curso" class="form-control" required>
+              <option value="">Selecione…</option>
+              <option>Administração</option><option>Direito</option><option>Enfermagem</option>
+              <option>Engenharia Civil</option><option>Medicina</option><option>Pedagogia</option>
+              <option>Psicologia</option><option>Sistemas de Informação</option>
+            </select>
+            <div class="form-error">Campo obrigatório.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tipo de Bolsa <span class="required">*</span></label>
+            <select name="tipo" class="form-control" required>
+              <option value="">Selecione…</option>
+              <option>Passaporte Universitário</option>
+              <option>Bolsa Integral</option>
+              <option>Bolsa Parcial 50%</option>
+              <option>Bolsa de Pesquisa</option>
+            </select>
+            <div class="form-error">Campo obrigatório.</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Valor Semestral (R$) <span class="required">*</span></label>
+            <input name="valor" type="number" class="form-control" placeholder="Ex: 1200.00" required min="1">
+            <div class="form-error">Campo obrigatório.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Vigência Até</label>
+            <input name="vigencia" type="date" class="form-control">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select name="status" class="form-control">
+            <option>Ativa</option>
+            <option>Suspensa</option>
+            <option>Encerrada</option>
+          </select>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn modal-close" style="background:var(--off-white);color:var(--gray-700);border-color:var(--gray-300);">Cancelar</button>
+      <button class="btn btn-bordeaux" onclick="salvarBolsa()">💾 Salvar Bolsa</button>
+    </div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="js/layout.js"></script>
+<script src="js/main.js"></script>
+<script>
+  function renderBolsas() {
+    const bolsas = DB.get('bolsas');
+    const ativas    = bolsas.filter(b => b.status === 'Ativa').length;
+    const suspensas = bolsas.filter(b => b.status === 'Suspensa').length;
+    const totalVal  = bolsas.filter(b => b.status === 'Ativa').reduce((s,b) => s + (+b.valor||0), 0);
+
+    document.getElementById('qtd-ativas').textContent    = ativas;
+    document.getElementById('qtd-suspensas').textContent = suspensas;
+    document.getElementById('qtd-total').textContent     = bolsas.length;
+    document.getElementById('valor-total').textContent   = 'R$' + totalVal.toLocaleString('pt-BR');
+
+    const tbody = document.getElementById('tbody-bolsas');
+    if (!bolsas.length) {
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--gray-500);padding:2rem;">Nenhuma bolsa cadastrada.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = bolsas.slice().reverse().map(b => `
+      <tr>
+        <td><strong>${b.matricula}</strong></td>
+        <td>${b.nome}</td>
+        <td>${b.curso}</td>
+        <td>${b.tipo}</td>
+        <td>R$ ${(+b.valor).toLocaleString('pt-BR',{minimumFractionDigits:2})}</td>
+        <td><span class="badge ${b.status==='Ativa'?'badge-green':b.status==='Suspensa'?'badge-bordeaux':'badge-gray'}">${b.status}</span></td>
+        <td>${b.vigencia || '—'}</td>
+        <td><button class="btn btn-sm" style="background:var(--off-white);color:var(--bordeaux);border-color:var(--gray-300);" onclick="removerBolsa(${b.id})">🗑️</button></td>
+      </tr>`).join('');
+  }
+
+  function removerBolsa(id) {
+    DB.set('bolsas', DB.get('bolsas').filter(b => b.id !== id));
+    renderBolsas(); showToast('Bolsa removida.','info');
+  }
+
+  function salvarBolsa() {
+    const form = document.getElementById('formBolsa');
+    if (!validateForm(form)) { showToast('Preencha todos os campos obrigatórios.','error'); return; }
+    const data = {};
+    new FormData(form).forEach((v,k) => data[k]=v);
+    DB.push('bolsas', data);
+    showToast('Bolsa cadastrada!','success');
+    closeModal('modalBolsa'); form.reset(); renderBolsas();
+  }
+
+  function verificarElegibilidade() {
+    const mat = document.getElementById('busca-elegivel').value.trim();
+    const el  = document.getElementById('resultado-elegibilidade');
+    if (!mat) { showToast('Digite uma matrícula.','error'); return; }
+    const bolsas = DB.get('bolsas');
+    const alunos = DB.get('alunos');
+    const bolsista = bolsas.find(b => b.matricula === mat);
+    const aluno    = alunos.find(a => a.matricula === mat);
+    el.style.display = 'block';
+    if (bolsista) {
+      el.innerHTML = `<div class="alert alert-success show">✅ Aluno <strong>${bolsista.nome}</strong> já é bolsista com status: <strong>${bolsista.status}</strong>.</div>`;
+    } else if (aluno) {
+      el.innerHTML = `<div class="alert alert-info show">ℹ️ Aluno <strong>${aluno.nome}</strong> encontrado. Pode ser elegível ao Passaporte Universitário. Cadastre a bolsa para habilitar.</div>`;
+    } else {
+      el.innerHTML = `<div class="alert alert-warn show">⚠️ Matrícula <strong>${mat}</strong> não encontrada. Certifique-se de que o aluno está cadastrado.</div>`;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', renderBolsas);
+</script>
+</body>
+</html>

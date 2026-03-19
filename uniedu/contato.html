@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNIEDU — Contato</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<main class="page-wrap">
+  <div class="breadcrumb"><a href="index.html">Início</a> <span>›</span> Contato</div>
+
+  <div class="page-header">
+    <h2>✉️ Central de Contato</h2>
+    <div class="divider"></div>
+    <p>Fale com a equipe UNIEDU ou com as instituições parceiras</p>
+  </div>
+
+  <div class="grid-2" style="align-items:start;margin-bottom:2rem;">
+
+    <!-- FORMULÁRIO -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-blue">✉️</div>
+        <h3>Enviar Mensagem</h3>
+      </div>
+      <div class="card-body">
+        <form data-save="mensagens" data-msg="Mensagem enviada com sucesso! Retornaremos em breve." novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nome Completo <span class="required">*</span></label>
+              <input name="nome" class="form-control" placeholder="Seu nome" required>
+              <div class="form-error">Campo obrigatório.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">E-mail <span class="required">*</span></label>
+              <input name="email" type="email" class="form-control" placeholder="seu@email.com" required>
+              <div class="form-error">E-mail inválido.</div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Telefone</label>
+              <input name="telefone" class="form-control" placeholder="(21) 99999-9999">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Perfil</label>
+              <select name="perfil" class="form-control">
+                <option>Aluno</option>
+                <option>Professor</option>
+                <option>Gestor</option>
+                <option>Secretaria</option>
+                <option>Outro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Destinatário <span class="required">*</span></label>
+            <select name="destinatario" class="form-control" required>
+              <option value="">Selecione…</option>
+              <option>Equipe UNIEDU</option>
+              <option>Secretaria Municipal de Educação</option>
+              <option>Prefeitura de Maricá</option>
+              <option>Coordenação da Univassouras</option>
+              <option>Suporte Técnico</option>
+            </select>
+            <div class="form-error">Campo obrigatório.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Assunto <span class="required">*</span></label>
+            <input name="assunto" class="form-control" placeholder="Ex: Dúvida sobre o Passaporte Universitário" required>
+            <div class="form-error">Campo obrigatório.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mensagem <span class="required">*</span></label>
+            <textarea name="mensagem" class="form-control" rows="5" placeholder="Descreva sua mensagem aqui…" required data-minlen="10"></textarea>
+            <div class="form-error">Mínimo de 10 caracteres.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Prioridade</label>
+            <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:.25rem;">
+              <label style="display:flex;align-items:center;gap:.4rem;font-size:.88rem;cursor:pointer;">
+                <input type="radio" name="prioridade" value="Baixa"> 🟢 Baixa
+              </label>
+              <label style="display:flex;align-items:center;gap:.4rem;font-size:.88rem;cursor:pointer;">
+                <input type="radio" name="prioridade" value="Normal" checked> 🟡 Normal
+              </label>
+              <label style="display:flex;align-items:center;gap:.4rem;font-size:.88rem;cursor:pointer;">
+                <input type="radio" name="prioridade" value="Alta"> 🔴 Alta
+              </label>
+            </div>
+          </div>
+          <div class="alert alert-success">✅ Mensagem enviada! Entraremos em contato em breve.</div>
+          <button type="submit" class="btn btn-blue btn-full">✉️ Enviar Mensagem</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- INFO CARDS -->
+    <div style="display:flex;flex-direction:column;gap:1.2rem;">
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-blue">🏙️</div>
+          <h3>Prefeitura de Maricá</h3>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:.6rem;font-size:.88rem;">
+            <div>📍 <strong>Endereço:</strong> Rua Álvares de Castro, 346 — Centro, Maricá — RJ</div>
+            <div>📞 <strong>Telefone:</strong> (21) 2637-2020</div>
+            <div>🌐 <strong>Site:</strong> <a href="https://www.marica.rj.gov.br" target="_blank" style="color:var(--blue);">www.marica.rj.gov.br</a></div>
+            <div>⏰ <strong>Horário:</strong> Segunda a sexta, 8h às 17h</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-bordeaux">📋</div>
+          <h3>Secretaria Municipal de Educação</h3>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:.6rem;font-size:.88rem;">
+            <div>📍 <strong>Endereço:</strong> Maricá — RJ</div>
+            <div>📞 <strong>Telefone:</strong> (21) 2637-2021</div>
+            <div>📧 <strong>E-mail:</strong> seduc@marica.rj.gov.br</div>
+            <div>⏰ <strong>Horário:</strong> Segunda a sexta, 8h às 17h</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-gold">🎓</div>
+          <h3>Univassouras — Campus Maricá</h3>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:.6rem;font-size:.88rem;">
+            <div>📍 <strong>Endereço:</strong> Av. Gov. Roberto Silveira, 437 — Flamengo, Maricá — RJ</div>
+            <div>📞 <strong>Telefone:</strong> (21) 2637-2784</div>
+            <div>🌐 <strong>Site:</strong> <a href="https://universidadedevassouras.edu.br" target="_blank" style="color:var(--blue);">universidadedevassouras.edu.br</a></div>
+            <div>⏰ <strong>Horário:</strong> Segunda a sábado, 7h às 22h</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- HISTÓRICO DE MENSAGENS -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-bordeaux">📬</div>
+      <h3>Mensagens Enviadas</h3>
+    </div>
+    <div class="card-body" style="padding:0;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data/Hora</th>
+              <th>Nome</th>
+              <th>Assunto</th>
+              <th>Destinatário</th>
+              <th>Prioridade</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-mensagens">
+            <tr>
+              <td colspan="6" style="text-align:center;color:var(--gray-500);padding:2rem;">Nenhuma mensagem enviada ainda.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="js/layout.js"></script>
+<script src="js/main.js"></script>
+<script>
+  function renderMensagens() {
+    const tbody = document.getElementById('tbody-mensagens');
+    const msgs  = DB.get('mensagens');
+    if (!msgs.length) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--gray-500);padding:2rem;">Nenhuma mensagem enviada ainda.</td></tr>`;
+      return;
+    }
+    const priBadge = { Baixa:'badge-green', Normal:'badge-gold', Alta:'badge-bordeaux' };
+    tbody.innerHTML = msgs.slice().reverse().map(m => `
+      <tr>
+        <td>${m.createdAt}</td>
+        <td>${m.nome}</td>
+        <td>${m.assunto}</td>
+        <td>${m.destinatario}</td>
+        <td><span class="badge ${priBadge[m.prioridade]||'badge-gray'}">${m.prioridade||'Normal'}</span></td>
+        <td><button class="btn btn-sm" style="background:var(--off-white);color:var(--bordeaux);border-color:var(--gray-300);"
+              onclick="remMensagem(${m.id})">🗑️</button></td>
+      </tr>`).join('');
+  }
+
+  function remMensagem(id) {
+    DB.set('mensagens', DB.get('mensagens').filter(m => m.id !== id));
+    renderMensagens(); showToast('Mensagem removida.','info');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderMensagens();
+    document.querySelector('form[data-save="mensagens"]').addEventListener('submit', () => {
+      setTimeout(renderMensagens, 100);
+    });
+  });
+</script>
+</body>
+</html>

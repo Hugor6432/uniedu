@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNIEDU — Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="login-wrap">
+  <div class="login-card">
+
+    <div class="login-header">
+      <div class="login-logo">UNIEDU</div>
+      <div class="login-subtitle">Plataforma de Integração Educacional<br>Maricá · SEDUC · Univassouras</div>
+    </div>
+
+    <div class="login-body">
+
+      <!-- Alert de sucesso -->
+      <div class="alert alert-success" id="login-alert">
+        ✅ Login realizado! Redirecionando para o dashboard…
+      </div>
+
+      <!-- Seletor de perfil -->
+      <div class="form-group">
+        <label class="form-label">Selecione seu perfil</label>
+        <div class="role-select">
+          <div class="role-btn selected" data-role="aluno" onclick="selectRole(this)">
+            <span class="role-icon">🎓</span>Aluno
+          </div>
+          <div class="role-btn" data-role="gestor" onclick="selectRole(this)">
+            <span class="role-icon">👔</span>Gestor
+          </div>
+          <div class="role-btn" data-role="secretaria" onclick="selectRole(this)">
+            <span class="role-icon">🏛️</span>Secretaria
+          </div>
+        </div>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="identificacao" id="id-label">
+            Matrícula <span class="required">*</span>
+          </label>
+          <input type="text" id="identificacao" name="identificacao" class="form-control"
+                 placeholder="Ex: 202515089" required>
+          <div class="form-error">Campo obrigatório.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="senha">Senha <span class="required">*</span></label>
+          <input type="password" id="senha" name="senha" class="form-control"
+                 placeholder="Digite sua senha" required data-minlen="4">
+          <div class="form-error">Mínimo de 4 caracteres.</div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.3rem;">
+          <label style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;cursor:pointer;">
+            <input type="checkbox" name="lembrar"> Lembrar-me
+          </label>
+          <a href="#" style="font-size:.82rem;color:var(--blue);">Esqueci a senha</a>
+        </div>
+
+        <button type="submit" class="btn btn-blue btn-full">🔐 Entrar</button>
+      </form>
+
+      <div style="text-align:center;margin-top:1.2rem;font-size:.82rem;color:var(--gray-500);">
+        Problemas para acessar? <a href="contato.html" style="color:var(--blue);">Fale conosco</a>
+      </div>
+      <div style="text-align:center;margin-top:.5rem;">
+        <a href="index.html" style="font-size:.82rem;color:var(--gray-500);">← Voltar ao início</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  let selectedRole = 'aluno';
+
+  function selectRole(el) {
+    document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedRole = el.dataset.role;
+    const labels = { aluno: 'Matrícula', gestor: 'CPF do Gestor', secretaria: 'SIAPE' };
+    document.getElementById('id-label').innerHTML = (labels[selectedRole] || 'Identificação') + ' <span class="required">*</span>';
+    document.getElementById('identificacao').placeholder =
+      selectedRole === 'aluno' ? 'Ex: 202515089' :
+      selectedRole === 'gestor' ? 'Ex: 000.000.000-00' : 'Ex: 1234567';
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const id    = document.getElementById('identificacao').value.trim();
+    const senha = document.getElementById('senha').value.trim();
+
+    if (!id || senha.length < 4) {
+      showToast('Preencha todos os campos corretamente.', 'error');
+      return;
+    }
+
+    // Simula login
+    sessionStorage.setItem('uniedu_user', JSON.stringify({ id, role: selectedRole, nome: 'Usuário UNIEDU' }));
+    document.getElementById('login-alert').classList.add('show');
+    showToast('Login realizado com sucesso!', 'success');
+    setTimeout(() => { window.location.href = 'dashboard.html'; }, 1800);
+  });
+</script>
+</body>
+</html>
